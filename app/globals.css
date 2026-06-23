@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/* ============================================================
+   VERTEX BUILDERS — DESIGN SYSTEM TOKENS
+   Industrial-but-premium. High contrast, dependable, engineered.
+   ============================================================ */
+@theme {
+  /* Brand palette */
+  --color-charcoal: #1f2933;
+  --color-graphite: #151b21;
+  --color-ink: #0f1418;
+  --color-navy: #1b2a41;
+  --color-navy-700: #16223a;
+  --color-navy-900: #101a2c;
+  --color-safety: #f2a03d;
+  --color-safety-600: #e08f2c;
+  --color-safety-700: #c9791b;
+  --color-concrete: #ededea;
+  --color-concrete-200: #e2e2dd;
+  /* Muted body text — darkened to clear 4.5:1 on both white and concrete bg */
+  --color-steel: #545d68;
+
+  /* Typography */
+  --font-heading: var(--font-oswald), "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Shadows — soft, grounded */
+  --shadow-card: 0 1px 2px rgba(15, 20, 24, 0.04), 0 12px 32px -12px rgba(15, 20, 24, 0.18);
+  --shadow-card-hover: 0 2px 4px rgba(15, 20, 24, 0.06), 0 24px 48px -16px rgba(15, 20, 24, 0.28);
+  --shadow-nav: 0 1px 0 rgba(15, 20, 24, 0.06), 0 10px 30px -18px rgba(15, 20, 24, 0.45);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: var(--color-charcoal);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-safety);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  /* Page container */
+  .container-x {
+    width: 100%;
+    max-width: 80rem; /* 1280px */
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-x { padding-inline: 2rem; }
+  }
+
+  /* Architectural eyebrow label */
+  .eyebrow {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-weight: 600;
+    font-size: 0.78rem;
+    color: var(--color-safety-700);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 2px;
+    background: var(--color-safety);
+    display: inline-block;
+  }
+  .eyebrow--light { color: var(--color-safety); }
+
+  /* Display heading utility */
+  .display {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+    line-height: 0.96;
+  }
+}
+
+@layer utilities {
+  /* Blueprint grid backdrop */
+  .bp-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .bp-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(27, 42, 65, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(27, 42, 65, 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* Diagonal structural clip for accent slabs */
+  .clip-slant-b {
+    clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%);
+  }
+  .clip-slant-t {
+    clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 100%);
+  }
+
+  /* Horizontal snap scroller (mobile swipe galleries) */
+  .snap-x-scroll {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .snap-x-scroll::-webkit-scrollbar { display: none; }
+  .snap-item { scroll-snap-align: start; flex: 0 0 auto; }
+
+  /* Scroll reveal — content is visible by default (no-JS / crawler / headless
+     safe). The hidden start state only applies where scripting is available,
+     so the IntersectionObserver is guaranteed to run and reveal it. */
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  @media (scripting: enabled) {
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+}
